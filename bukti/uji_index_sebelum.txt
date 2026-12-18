@@ -1,0 +1,125 @@
+====================================================================================================
+UJI JALUR FUNGSI hitung_status() — SERVISNOTE
+Berkas diuji : index_sebelum.php
+Tanggal tetap: kasus jalur/batas memakai 2026-12-17; kasus akhir bulan & kabisat memakai tanggal sendiri
+====================================================================================================
+
+[P1] LULUS — Belum pernah dicatat (N2 = Ya)
+  Masukan : jenis="Ganti oli mesin", terakhir=null, km sekarang=27300, hari ini=2026-12-17
+  Harapan : kode=belum, label=Belum ada data, sisa_hari=null, sisa_km=null, jatuh_tempo=null
+  Aktual  : kode=belum, label=Belum ada data, sisa_hari=null, sisa_km=null, jatuh_tempo=null
+  Simpul  : N1 → N2(Ya) → N3 → N19
+
+[P2] LULUS — Aki, terlambat karena waktu; tanpa km
+  Masukan : jenis="Aki", terakhir={"tanggal":"2024-10-01", "km":18500}, km sekarang=27300, hari ini=2026-12-17
+  Harapan : kode=terlambat, label=Terlambat, sisa_hari=-77, sisa_km=null, jatuh_tempo=2026-10-01
+  Aktual  : kode=terlambat, label=Terlambat, sisa_hari=-77, sisa_km=null, jatuh_tempo=2026-10-01
+  Simpul  : N1 → N2(Tidak) → N4 → N5 → N6(Ya) → N7 → N9(Ya) → N12 → N18 → N19
+
+[P3] LULUS — Aki, segera karena waktu; tanpa km
+  Masukan : jenis="Aki", terakhir={"tanggal":"2024-12-25", "km":18500}, km sekarang=27300, hari ini=2026-12-17
+  Harapan : kode=segera, label=Segera, sisa_hari=8, sisa_km=null, jatuh_tempo=2026-12-25
+  Aktual  : kode=segera, label=Segera, sisa_hari=8, sisa_km=null, jatuh_tempo=2026-12-25
+  Simpul  : N1 → N2(Tidak) → N4 → N5 → N6(Ya) → N7 → N9(Tidak) → N10(Tidak) → N13(Ya) → N16 → N18 → N19
+
+[P4] LULUS — Aki, aman; tanpa km
+  Masukan : jenis="Aki", terakhir={"tanggal":"2026-11-12", "km":18500}, km sekarang=27300, hari ini=2026-12-17
+  Harapan : kode=aman, label=Aman, sisa_hari=696, sisa_km=null, jatuh_tempo=2028-11-12
+  Aktual  : kode=aman, label=Aman, sisa_hari=696, sisa_km=null, jatuh_tempo=2028-11-12
+  Simpul  : N1 → N2(Tidak) → N4 → N5 → N6(Ya) → N7 → N9(Tidak) → N10(Tidak) → N13(Tidak) → N14(Tidak) → N17 → N18 → N19
+
+[P5] LULUS — Oli, terlambat karena waktu (km masih sisa)
+  Masukan : jenis="Ganti oli mesin", terakhir={"tanggal":"2026-08-01", "km":25000}, km sekarang=27300, hari ini=2026-12-17
+  Harapan : kode=terlambat, label=Terlambat, sisa_hari=-46, sisa_km=200, jatuh_tempo=2026-11-01
+  Aktual  : kode=terlambat, label=Terlambat, sisa_hari=-46, sisa_km=200, jatuh_tempo=2026-11-01
+  Simpul  : N1 → N2(Tidak) → N4 → N5 → N6(Tidak) → N8 → N9(Ya) → N12 → N18 → N19
+
+[P6] LULUS — Oli, terlambat karena kilometer
+  Masukan : jenis="Ganti oli mesin", terakhir={"tanggal":"2026-12-01", "km":24000}, km sekarang=27300, hari ini=2026-12-17
+  Harapan : kode=terlambat, label=Terlambat, sisa_hari=74, sisa_km=-800, jatuh_tempo=2027-03-01
+  Aktual  : kode=terlambat, label=Terlambat, sisa_hari=74, sisa_km=-800, jatuh_tempo=2027-03-01
+  Simpul  : N1 → N2(Tidak) → N4 → N5 → N6(Tidak) → N8 → N9(Tidak) → N10(Ya) → N11(Ya) → N12 → N18 → N19
+
+[P7] LULUS — Oli, segera karena waktu
+  Masukan : jenis="Ganti oli mesin", terakhir={"tanggal":"2026-09-20", "km":27000}, km sekarang=27300, hari ini=2026-12-17
+  Harapan : kode=segera, label=Segera, sisa_hari=3, sisa_km=2200, jatuh_tempo=2026-12-20
+  Aktual  : kode=segera, label=Segera, sisa_hari=3, sisa_km=2200, jatuh_tempo=2026-12-20
+  Simpul  : N1 → N2(Tidak) → N4 → N5 → N6(Tidak) → N8 → N9(Tidak) → N10(Ya) → N11(Tidak) → N13(Ya) → N16 → N18 → N19
+
+[P8] LULUS — Oli, segera karena kilometer
+  Masukan : jenis="Ganti oli mesin", terakhir={"tanggal":"2026-12-01", "km":25200}, km sekarang=27300, hari ini=2026-12-17
+  Harapan : kode=segera, label=Segera, sisa_hari=74, sisa_km=400, jatuh_tempo=2027-03-01
+  Aktual  : kode=segera, label=Segera, sisa_hari=74, sisa_km=400, jatuh_tempo=2027-03-01
+  Simpul  : N1 → N2(Tidak) → N4 → N5 → N6(Tidak) → N8 → N9(Tidak) → N10(Ya) → N11(Tidak) → N13(Tidak) → N14(Ya) → N15(Ya) → N16 → N18 → N19
+
+[P9] LULUS — Oli, aman
+  Masukan : jenis="Ganti oli mesin", terakhir={"tanggal":"2026-12-01", "km":26500}, km sekarang=27300, hari ini=2026-12-17
+  Harapan : kode=aman, label=Aman, sisa_hari=74, sisa_km=1700, jatuh_tempo=2027-03-01
+  Aktual  : kode=aman, label=Aman, sisa_hari=74, sisa_km=1700, jatuh_tempo=2027-03-01
+  Simpul  : N1 → N2(Tidak) → N4 → N5 → N6(Tidak) → N8 → N9(Tidak) → N10(Ya) → N11(Tidak) → N13(Tidak) → N14(Ya) → N15(Tidak) → N17 → N18 → N19
+
+[B1] LULUS — Sisa hari = 14 (batas Segera)
+  Masukan : jenis="Filter udara", terakhir={"tanggal":"2025-12-31", "km":26000}, km sekarang=27300, hari ini=2026-12-17
+  Harapan : kode=segera, label=Segera, sisa_hari=14, sisa_km=6700, jatuh_tempo=2026-12-31
+  Aktual  : kode=segera, label=Segera, sisa_hari=14, sisa_km=6700, jatuh_tempo=2026-12-31
+  Simpul  : N1 → N2(Tidak) → N4 → N5 → N6(Tidak) → N8 → N9(Tidak) → N10(Ya) → N11(Tidak) → N13(Ya) → N16 → N18 → N19
+
+[B2] LULUS — Sisa hari = 15 (aman)
+  Masukan : jenis="Filter udara", terakhir={"tanggal":"2026-01-01", "km":26000}, km sekarang=27300, hari ini=2026-12-17
+  Harapan : kode=aman, label=Aman, sisa_hari=15, sisa_km=6700, jatuh_tempo=2027-01-01
+  Aktual  : kode=aman, label=Aman, sisa_hari=15, sisa_km=6700, jatuh_tempo=2027-01-01
+  Simpul  : N1 → N2(Tidak) → N4 → N5 → N6(Tidak) → N8 → N9(Tidak) → N10(Ya) → N11(Tidak) → N13(Tidak) → N14(Ya) → N15(Tidak) → N17 → N18 → N19
+
+[B3] LULUS — Sisa hari = 0 (jatuh tempo hari ini)
+  Masukan : jenis="Filter udara", terakhir={"tanggal":"2025-12-17", "km":26000}, km sekarang=27300, hari ini=2026-12-17
+  Harapan : kode=segera, label=Segera, sisa_hari=0, sisa_km=6700, jatuh_tempo=2026-12-17
+  Aktual  : kode=segera, label=Segera, sisa_hari=0, sisa_km=6700, jatuh_tempo=2026-12-17
+  Simpul  : N1 → N2(Tidak) → N4 → N5 → N6(Tidak) → N8 → N9(Tidak) → N10(Ya) → N11(Tidak) → N13(Ya) → N16 → N18 → N19
+
+[B4] LULUS — Sisa hari = -1 (terlambat)
+  Masukan : jenis="Filter udara", terakhir={"tanggal":"2025-12-16", "km":26000}, km sekarang=27300, hari ini=2026-12-17
+  Harapan : kode=terlambat, label=Terlambat, sisa_hari=-1, sisa_km=6700, jatuh_tempo=2026-12-16
+  Aktual  : kode=terlambat, label=Terlambat, sisa_hari=-1, sisa_km=6700, jatuh_tempo=2026-12-16
+  Simpul  : N1 → N2(Tidak) → N4 → N5 → N6(Tidak) → N8 → N9(Ya) → N12 → N18 → N19
+
+[B5] LULUS — Sisa km = 500 (batas Segera)
+  Masukan : jenis="Filter udara", terakhir={"tanggal":"2026-12-01", "km":19800}, km sekarang=27300, hari ini=2026-12-17
+  Harapan : kode=segera, label=Segera, sisa_hari=349, sisa_km=500, jatuh_tempo=2027-12-01
+  Aktual  : kode=segera, label=Segera, sisa_hari=349, sisa_km=500, jatuh_tempo=2027-12-01
+  Simpul  : N1 → N2(Tidak) → N4 → N5 → N6(Tidak) → N8 → N9(Tidak) → N10(Ya) → N11(Tidak) → N13(Tidak) → N14(Ya) → N15(Ya) → N16 → N18 → N19
+
+[B6] LULUS — Sisa km = 501 (aman)
+  Masukan : jenis="Filter udara", terakhir={"tanggal":"2026-12-01", "km":19801}, km sekarang=27300, hari ini=2026-12-17
+  Harapan : kode=aman, label=Aman, sisa_hari=349, sisa_km=501, jatuh_tempo=2027-12-01
+  Aktual  : kode=aman, label=Aman, sisa_hari=349, sisa_km=501, jatuh_tempo=2027-12-01
+  Simpul  : N1 → N2(Tidak) → N4 → N5 → N6(Tidak) → N8 → N9(Tidak) → N10(Ya) → N11(Tidak) → N13(Tidak) → N14(Ya) → N15(Tidak) → N17 → N18 → N19
+
+[E1] GAGAL — 30 Nov 2026 + 3 bulan = 28 Feb 2027 (pada 1 Mar 2027 sudah lewat 1 hari)
+  Masukan : jenis="Ganti oli mesin", terakhir={"tanggal":"2026-11-30", "km":10000}, km sekarang=10000, hari ini=2027-03-01
+  Harapan : kode=terlambat, label=Terlambat, sisa_hari=-1, sisa_km=2500, jatuh_tempo=2027-02-28
+  Aktual  : kode=segera, label=Segera, sisa_hari=1, sisa_km=2500, jatuh_tempo=2027-03-02
+  Simpul  : N1 → N2(Tidak) → N4 → N5 → N6(Tidak) → N8 → N9(Tidak) → N10(Ya) → N11(Tidak) → N13(Ya) → N16 → N18 → N19
+  Beda    : kode: harapan=terlambat, aktual=segera; label: harapan=Terlambat, aktual=Segera; sisa_hari: harapan=-1, aktual=1; jatuh_tempo: harapan=2027-02-28, aktual=2027-03-02
+
+[E2] GAGAL — 30 Nov 2027 + 3 bulan = 29 Feb 2028 (kabisat)
+  Masukan : jenis="Ganti oli mesin", terakhir={"tanggal":"2027-11-30", "km":10000}, km sekarang=10000, hari ini=2028-02-29
+  Harapan : kode=segera, label=Segera, sisa_hari=0, sisa_km=2500, jatuh_tempo=2028-02-29
+  Aktual  : kode=segera, label=Segera, sisa_hari=1, sisa_km=2500, jatuh_tempo=2028-03-01
+  Simpul  : N1 → N2(Tidak) → N4 → N5 → N6(Tidak) → N8 → N9(Tidak) → N10(Ya) → N11(Tidak) → N13(Ya) → N16 → N18 → N19
+  Beda    : sisa_hari: harapan=0, aktual=1; jatuh_tempo: harapan=2028-02-29, aktual=2028-03-01
+
+[E3] GAGAL — 29 Feb 2028 + 12 bulan = 28 Feb 2029
+  Masukan : jenis="Filter udara", terakhir={"tanggal":"2028-02-29", "km":15000}, km sekarang=15000, hari ini=2029-03-01
+  Harapan : kode=terlambat, label=Terlambat, sisa_hari=-1, sisa_km=8000, jatuh_tempo=2029-02-28
+  Aktual  : kode=segera, label=Segera, sisa_hari=0, sisa_km=8000, jatuh_tempo=2029-03-01
+  Simpul  : N1 → N2(Tidak) → N4 → N5 → N6(Tidak) → N8 → N9(Tidak) → N10(Ya) → N11(Tidak) → N13(Ya) → N16 → N18 → N19
+  Beda    : kode: harapan=terlambat, aktual=segera; label: harapan=Terlambat, aktual=Segera; sisa_hari: harapan=-1, aktual=0; jatuh_tempo: harapan=2029-02-28, aktual=2029-03-01
+
+[E4] LULUS — 31 Mei 2027 + 3 bulan = 31 Agu 2027 (tanpa pembulatan)
+  Masukan : jenis="Ganti oli mesin", terakhir={"tanggal":"2027-05-31", "km":10000}, km sekarang=10000, hari ini=2027-08-20
+  Harapan : kode=segera, label=Segera, sisa_hari=11, sisa_km=2500, jatuh_tempo=2027-08-31
+  Aktual  : kode=segera, label=Segera, sisa_hari=11, sisa_km=2500, jatuh_tempo=2027-08-31
+  Simpul  : N1 → N2(Tidak) → N4 → N5 → N6(Tidak) → N8 → N9(Tidak) → N10(Ya) → N11(Tidak) → N13(Ya) → N16 → N18 → N19
+
+====================================================================================================
+RINGKASAN: 19 kasus, LULUS=16, GAGAL=3 (E1, E2, E3)
